@@ -20,24 +20,12 @@ services:
     ports:
       - "6379:6379"
 
-  api:
+  web:
     build:
-      context: ./src/backend
-      dockerfile: Jamal.Api/Dockerfile
-    environment:
-      ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__Default: Host=postgres;Port=5432;Database=jamal;Username=jamal;Password=jamal_dev_password
-      ConnectionStrings__Redis: redis:6379
-      Jwt__Issuer: JamalAndBrothers
-      Jwt__Audience: JamalAndBrothers.Web
-      Jwt__SigningKey: development-only-signing-key-change-in-production
+      context: ./src/web
+      dockerfile: Dockerfile
     ports:
-      - "8080:8080"
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_started
+      - "5173:80"
 
 volumes:
   postgres-data:
