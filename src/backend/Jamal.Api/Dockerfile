@@ -1,9 +1,9 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY src/backend/*.sln src/backend/ 2>/dev/null || true
-COPY src/backend/ src/backend/
-RUN dotnet restore src/backend/Jamal.Api/Jamal.Api.csproj
-RUN dotnet publish src/backend/Jamal.Api/Jamal.Api.csproj -c Release -o /app/publish
+COPY Jamal.Api/Jamal.Api.csproj Jamal.Api/
+RUN dotnet restore Jamal.Api/Jamal.Api.csproj
+COPY Jamal.Api/ Jamal.Api/
+RUN dotnet publish Jamal.Api/Jamal.Api.csproj -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
